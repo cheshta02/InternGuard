@@ -12,7 +12,7 @@ import {
   setOpportunityFilter,
 } from "../redux/opportunitySlice";
 import "../styles/opportunity.css";
-import MainSection from "../components/analyze/MainSection";
+import MainSection from "../components/opportunity/MainSection";
 
 const Opportunities = () => {
   const { user } = useAuth();
