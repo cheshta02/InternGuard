@@ -19,12 +19,12 @@ function Footer() {
           <Link to="/directory" className="footer-link">Scam insights</Link>
           <Link to="/opportunity" className="footer-link">Opportunities</Link>
           <Link to="/about" className="footer-link">About Us</Link>
-          <Link to="/contact" className="footer-link">Contact</Link>
+          <Link to="/contact" className="footer-link">Contact Us</Link>
         </div>
 
         <div id="footer-contact" className="footer-section">
           <h4>Contact Info</h4>
-          <p className="footer-text">support@internguard.com</p>
+          <p className="footer-text">supportinternguard@gmail.com</p>
           <p className="footer-text">InternGuard Support</p>
         </div>
         

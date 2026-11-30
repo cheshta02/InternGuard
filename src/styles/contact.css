@@ -1,6 +1,6 @@
 .contact-page {
   min-height: 100vh;
-  background: #f4f6f8;
+  background: #f4f6f8; 
   color: var(--color-primary);
 }
 .contact-hero {
@@ -8,6 +8,9 @@
   padding: 5rem 1.5rem 4rem;
   max-width: 850px;
   margin: 0 auto;
+  margin-top: 2rem;
+  background: var(--color-accent-section);
+  border-radius: 2rem;
 }
 
 .contact-hero-label,
@@ -246,6 +249,9 @@
   margin: 0 auto;
   padding: 4rem 1.5rem 5rem;
   text-align: center;
+  background: var(--color-accent-section);
+  margin-bottom: 2rem;
+  border-radius: 2rem;
 }
 
 .contact-safety h2 {

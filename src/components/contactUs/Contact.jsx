@@ -1,5 +1,6 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import emailjs from "@emailjs/browser";
 
 import Input from "../common/Input";
 import FormError from "../common/FormError";
@@ -79,11 +80,28 @@ function Contact() {
   });
 
   const onSubmit = async (data) => {
-    console.log("Contact Form Data:", data);
-    alert("Your message has been sent successfully!");
-    reset();
+    try {
+      await emailjs.send(
+        import.meta.env.VITE_EMAILJS_SERVICE_ID,
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+        {
+          email: data.email,
+          name: data.name,
+          subject: data.subject,
+          message: data.message,
+        },
+        {
+          publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+        }
+      );
+      alert("Your message has been sent successfully! Please check your email.");
+      reset();
+    } catch (error) {
+      console.error("Email sending failed:", error);
+      alert("Unable to send your message. Please try again later.");
+    }
   };
-
+  
   return (
     <main id="contact-page" className="contact-page">
       <section id="contact-hero" className="contact-hero">

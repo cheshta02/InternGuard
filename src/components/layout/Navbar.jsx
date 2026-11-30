@@ -34,7 +34,7 @@ function Navbar() {
           <Link to="/directory" className="navbar-link" onClick={closeMenu}> Scam insights </Link>
           <Link to="/opportunity" className="navbar-link" onClick={closeMenu}> Opportunities </Link>
           <Link to="/about" className="navbar-link" onClick={closeMenu}> About Us </Link>
-          <Link to="/contact" className="navbar-link" onClick={closeMenu}> Contact </Link>
+          <Link to="/contact" className="navbar-link" onClick={closeMenu}> Contact Us </Link>
         </nav>
 
         <div id="navbar-actions" className="navbar-actions">

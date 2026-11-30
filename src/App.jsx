@@ -16,12 +16,12 @@ import NotFound from "./pages/NotFound";
 
 import {useAuth} from "./context/AuthContext";
 
-function ProtectedRoute({childern}){
+function ProtectedRoute({children}){
   const {user} = useAuth();
   if(!user){
     return <Navigate to="/register" replace />;
   }
-  return childern;
+  return children;
 }
 
 function App() {
@@ -39,12 +39,12 @@ function App() {
           <Route path="/contact" element={<ContactUs />} />
           <Route path="/directory" element={<Directory />} />
           <Route path="/opportunity" element={<Opportunity />} />
-          <Route path="/profile"
-           element={
-           <ProtectedRoute>
-              <Profile />
-           </ProtectedRoute>} 
-          />
+          <Route path="/profile" 
+            element={
+              <ProtectedRoute>
+                <Profile/>
+              </ProtectedRoute>}>
+          </Route>
           <Route path="*" element={<NotFound/>} />
         </Routes>
       </PageContainer>
