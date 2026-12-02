@@ -4,13 +4,13 @@ import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import ProfilePicture from "../profile/ProfilePicture";
 import ProfileDetails from "../profile/ProfileDetails";
+
 import "../../styles/profile.css";
-import profile from "../../assets/profile.svg"
+import profile from "../../assets/profile.svg";
 
 export default function ProfileDrawer() {
     const navigate = useNavigate();
     const { user, logout, updateProfilePicture } = useAuth();
-
     const [isOpen, setIsOpen] = useState(false);
 
     const handleHistory = () => {
@@ -20,7 +20,7 @@ export default function ProfileDrawer() {
 
     const handleUpgrade = () => {
         setIsOpen(false);
-        navigate("/profile");
+        navigate("/profile?section=plan");
     };
 
     const handleLogout = () => {
@@ -32,16 +32,17 @@ export default function ProfileDrawer() {
     return (
         <div className="profile-drawer-container">
 
-           <img src={user?.profilePicture || profile} alt="Profile" className="profile-button" onClick={() => setIsOpen(!isOpen)}/>
+            <img src={user?.profilePicture || profile} alt="Profile" className="profile-button" onClick={() => setIsOpen(!isOpen)} />
 
             {isOpen && (
                 <aside className="profile-drawer">
-                    <button type="button" className="profile-drawer-close" onClick={() => setIsOpen(false)} aria-label="Close profile" > × </button>
+
+                    <button type="button" className="profile-drawer-close" onClick={() => setIsOpen(false)} aria-label="Close profile"> × </button>
                     <ProfilePicture src={user?.profilePicture || profile} onChange={updateProfilePicture}/>
                     <ProfileDetails user={user} />
                     <button type="button" onClick={handleHistory}> History </button>
-                    <button type="button" onClick={handleUpgrade}> Upgrade Plan</button>
-                    <button type="button" onClick={handleLogout}> Log Out</button>
+                    <button type="button" onClick={handleUpgrade}> Upgrade Plan </button>
+                    <button type="button" onClick={handleLogout}> Log Out </button>
 
                 </aside>
             )}

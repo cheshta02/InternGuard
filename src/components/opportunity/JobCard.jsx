@@ -1,4 +1,10 @@
-const JobCard = ({ job, onViewDetails }) => {
+const JobCard = ({ job, onViewDetails, onToggleSave, isSaved }) => {
+  const handleSave = () => {
+    if (typeof onToggleSave === "function") {
+      onToggleSave(job);
+    }
+  };
+
   return (
     <div className="job-card">
       <div className="job-card-header">
@@ -23,7 +29,12 @@ const JobCard = ({ job, onViewDetails }) => {
 
       <div className="job-card-footer">
         <span className="verified-badge">✓ Source Verified</span>
-        <button onClick={() => onViewDetails(job)} className="view-job-btn"> View Details </button>
+
+        <div className="job-card-actions">
+          <button type="button" onClick={handleSave} className="save-job-btn"> {isSaved ? "♥ Saved" : "♡ Save Opportunity"} </button>
+          <button type="button" onClick={() => onViewDetails(job)} className="view-job-btn"> View Details </button>
+        </div>
+
       </div>
     </div>
   );

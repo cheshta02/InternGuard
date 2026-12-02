@@ -6,20 +6,21 @@ import JobFilters from "../components/opportunity/JobFilters";
 import JobDetails from "../components/opportunity/JobDetails";
 import { useAuth } from "../context/AuthContext";
 import UpgradePrompt from "../components/opportunity/UpgradePrompt";
+
 import {
   clearOpportunityFilters,
   loadOpportunities,
   setOpportunityFilter,
 } from "../redux/opportunitySlice";
+
 import "../styles/opportunity.css";
 import MainSection from "../components/opportunity/MainSection";
 
 const Opportunities = () => {
-  const { user } = useAuth();
+  const { user, toggleSavedOpportunity } = useAuth();
   const dispatch = useDispatch();
-  const { jobs, filters, status, error } = useSelector((state) => state.opportunities);
+  const { jobs, filters, status, error} = useSelector((state) => state.opportunities);
   const [selectedJob, setSelectedJob] = useState(null);
-
   const hasPremiumAccess = user?.plan != null && user.plan !== "free";
 
   useEffect(() => {
@@ -30,46 +31,58 @@ const Opportunities = () => {
         loadOpportunities({
           keyword: filters.search.trim() || "internship",
           location: filters.location.trim() || "India",
-        }),
+        })
       );
     }, 600);
 
     return () => window.clearTimeout(timer);
+
   }, [dispatch, filters.search, filters.location, hasPremiumAccess]);
 
   const filteredJobs = useMemo(() => {
     let result = jobs;
 
     const search = filters.search.trim().toLowerCase();
+
     if (search) {
       result = result.filter((job) =>
-        `${job.title} ${job.company} ${job.description} ${job.category}`
-          .toLowerCase()
-          .includes(search),
+        `${job.title} ${job.company} ${job.description} ${job.category}`.toLowerCase().includes(search)
       );
     }
 
     if (filters.workMode !== "All") {
-      result = result.filter((job) => job.workMode === filters.workMode);
+      result = result.filter(
+        (job) => job.workMode === filters.workMode
+      );
     }
 
     const category = filters.category.trim().toLowerCase();
+
     if (category) {
       result = result.filter((job) => job.category.toLowerCase().includes(category));
     }
 
     result = [...result];
+
     if (filters.sort === "salary-high") {
       result.sort((a, b) => b.salaryMin - a.salaryMin);
+
     } else if (filters.sort === "salary-low") {
       result.sort((a, b) => a.salaryMin - b.salaryMin);
+
     } else if (filters.sort === "company") {
       result.sort((a, b) => a.company.localeCompare(b.company));
+
     } else {
-      result.sort((a, b) => new Date(b.postedDate || 0) - new Date(a.postedDate || 0));
+      result.sort(
+        (a, b) =>
+          new Date(b.postedDate || 0) -
+          new Date(a.postedDate || 0)
+      );
     }
 
     return result;
+
   }, [jobs, filters]);
 
   const handleFilterChange = (key, value) => {
@@ -81,23 +94,20 @@ const Opportunities = () => {
       loadOpportunities({
         keyword: filters.search.trim() || "internship",
         location: filters.location.trim() || "India",
-      }),
+      })
     );
   };
 
   if (!hasPremiumAccess) {
-    return <UpgradePrompt />;
+    return <UpgradePrompt isLoggedIn={Boolean(user)} />;
   }
 
   return (
     <div className="opportunities-page">
+
       <MainSection />
 
-      <JobFilters
-        filters={filters}
-        onFilterChange={handleFilterChange}
-        onClear={() => dispatch(clearOpportunityFilters())}
-      />
+      <JobFilters filters={filters} onFilterChange={handleFilterChange} onClear={() => dispatch(clearOpportunityFilters())}/>
 
       {status === "idle" || status === "loading" ? (
         <div className="jobs-state">
@@ -110,7 +120,9 @@ const Opportunities = () => {
         <div className="jobs-state error-state">
           <h3>Unable to load opportunities</h3>
           <p>{error}</p>
-          <button onClick={handleRetry}>Try Again</button>
+          <button onClick={handleRetry}>
+            Try Again
+          </button>
         </div>
       )}
 
@@ -130,16 +142,19 @@ const Opportunities = () => {
           </div>
 
           <div className="jobs-grid">
-            {filteredJobs.map((job) => (
-              <JobCard key={job.id} job={job} onViewDetails={setSelectedJob} />
-            ))}
+            {filteredJobs.map((job) => {
+              const isSaved = (user?.savedOpportunities || []).some(
+                (savedJob) => String(savedJob.id) === String(job.id)
+              );
+
+              return (<JobCard key={job.id} job={job} onViewDetails={setSelectedJob} onToggleSave={toggleSavedOpportunity} isSaved={isSaved} />);
+            })}
           </div>
         </>
       )}
 
-      {selectedJob && (
-        <JobDetails job={selectedJob} onClose={() => setSelectedJob(null)} />
-      )}
+      {selectedJob && ( <JobDetails job={selectedJob} onClose={() => setSelectedJob(null)} />)}
+
     </div>
   );
 };
