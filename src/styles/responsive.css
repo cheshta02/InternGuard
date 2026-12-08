@@ -1780,3 +1780,25 @@ button,input,select,textarea {
         transition: none;
     }
 }
+
+/* Pagination */
+@media (max-width: 480px) {
+  .pagination {
+    gap: 6px;
+  }
+
+  .pagination-pages {
+    gap: 4px;
+  }
+
+  .pagination-btn {
+    min-width: 36px;
+    height: 38px;
+    padding: 0 8px;
+    font-size: 13px;
+  }
+
+  .pagination-nav {
+    padding: 0 8px;
+  }
+}
