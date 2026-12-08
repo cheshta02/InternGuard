@@ -137,6 +137,6 @@ export async function analyzeWithGemini({
     return JSON.parse(response.text);
   } catch (error) {
     console.error("Gemini raw response:", response.text);
-    throw new Error("Gemini returned an invalid analysis response.");
+    throw new Error("Gemini returned an invalid analysis response.", { cause: error });
   }
 }

@@ -107,9 +107,6 @@ function Analyze() {
 
             <AnalyzeForm onAnalyze={handleAnalyze} loading={loading} />
 
-            {pageError && (
-              <div className="analyze-page-error"> {pageError} </div>
-            )}
           </div>
 
         </section>
@@ -119,6 +116,12 @@ function Analyze() {
         <section className="analyze-container analyze-result-container">
           <RiskResult result={result} onReset={handleReset} />
         </section>
+      )}
+
+      {pageError && (
+        <div className="analyze-page-error" role="alert">
+          {pageError}
+        </div>
       )}
 
     </main>
