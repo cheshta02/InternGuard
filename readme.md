@@ -4,6 +4,10 @@ InternGuard helps students and job seekers check internship and job offers for w
 
 It also includes a directory of reported scams and a section for browsing live internship and job listings.
 
+## Live Demo
+ 
+Check out the live project here : https://intern-guard-azure.vercel.app/
+
 ## Features
 
 🔍**Opportunity analysis**
